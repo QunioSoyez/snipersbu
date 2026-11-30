@@ -6,8 +6,12 @@ extends Node
 ## A creature hit that scored: {"tier", "points"}
 signal hit_scored(result: Dictionary)
 signal points_changed(total: int)
+## Every shot, hit or miss: where the visible shot ends, and whether it struck something
+## (for the tracer streak + impact puff)
+signal shot_fired(end_point: Vector3, hit_something: bool)
 
 const CreatureScript = preload("res://scripts/creatures/creature.gd")
+const TracerMathScript = preload("res://scripts/player/tracer_math.gd")
 
 ## Allow firing while not scoped
 @export var allow_hipfire := true
@@ -40,12 +44,16 @@ func _physics_process(_delta: float) -> void:
 		return
 	var center := get_viewport().get_visible_rect().size * 0.5
 	var from := camera.project_ray_origin(center)
-	var to := from + camera.project_ray_normal(center) * range_m
-	var query := PhysicsRayQueryParameters3D.create(from, to, hit_mask)
-	var hit := camera.get_world_3d().direct_space_state.intersect_ray(query)
-	if hit.is_empty():
-		return
-	handle_hit(hit["collider"], hit["position"])
+	var dir := camera.project_ray_normal(center)
+	var query := PhysicsRayQueryParameters3D.create(from, from + dir * range_m, hit_mask)
+	resolve_shot(camera.get_world_3d().direct_space_state.intersect_ray(query), from, dir)
+
+
+## Handles a raycast result: always emits shot_fired (tracer), scores it if it hit a creature.
+func resolve_shot(hit: Dictionary, ray_from: Vector3, ray_dir: Vector3) -> void:
+	shot_fired.emit(TracerMathScript.shot_end(hit, ray_from, ray_dir, range_m), not hit.is_empty())
+	if not hit.is_empty():
+		handle_hit(hit["collider"], hit["position"])
 
 
 ## True if a shot is allowed right now.

@@ -91,3 +91,40 @@ func test_can_fire_respects_hipfire_toggle() -> void:
 	T.ok(not w.can_fire(false), "hipfire blocked when toggle off")
 	T.ok(w.can_fire(true), "scoped still allowed")
 	w.free()
+
+
+# resolve_shot: takes the raycast result, always emits shot_fired (for the tracer), scores creatures.
+
+func test_miss_fires_tracer_to_max_range() -> void:
+	var w: Node = WeaponScript.new()
+	var shots: Array = []
+	w.shot_fired.connect(func(end, hit_something): shots.append([end, hit_something]))
+	w.resolve_shot({}, Vector3(0, 2, 0), Vector3.FORWARD)
+	T.eq(shots.size(), 1, "shot_fired once")
+	T.eq(shots[0], [Vector3(0, 2, -w.range_m), false], "ends at max range, no hit")
+	T.eq(w.total_points, 0, "no points")
+	w.free()
+
+
+func test_terrain_hit_fires_tracer_to_hit_no_points() -> void:
+	var w: Node = WeaponScript.new()
+	var rock := StaticBody3D.new()
+	var shots: Array = []
+	w.shot_fired.connect(func(end, hit_something): shots.append([end, hit_something]))
+	w.resolve_shot({"collider": rock, "position": Vector3(3, 0, -25)}, Vector3.ZERO, Vector3.FORWARD)
+	T.eq(shots, [[Vector3(3, 0, -25), true]], "tracer to the rock, impact puff")
+	T.eq(w.total_points, 0, "no points")
+	rock.free()
+	w.free()
+
+
+func test_creature_hit_fires_tracer_and_scores() -> void:
+	var w: Node = WeaponScript.new()
+	var c := _spawn_creature(Vector3(0, 1, -10))
+	var shots: Array = []
+	w.shot_fired.connect(func(end, hit_something): shots.append([end, hit_something]))
+	w.resolve_shot({"collider": c, "position": _center(c)}, Vector3.ZERO, Vector3.FORWARD)
+	T.eq(shots, [[_center(c), true]], "tracer to the creature")
+	T.eq(w.total_points, 100, "scored")
+	c.free()
+	w.free()

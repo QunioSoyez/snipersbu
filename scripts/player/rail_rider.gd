@@ -5,7 +5,7 @@ extends PathFollow3D
 const RailMathScript = preload("res://scripts/player/rail_math.gd")
 
 ## Meters per second
-@export var speed := 6.0
+@export var speed := 4.2
 ## Wrap back to the start at the end of the route (testing). Turn off for real zones.
 @export var loop_route := true
 @export var paused := false
