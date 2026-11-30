@@ -62,7 +62,8 @@ func _run_all() -> void:
 			catcher.take()
 			suite.call(method_name)
 			for err in catcher.take():
-				T.failures.append("error: " + err)
+				if not T.is_allowed_error(err):
+					T.failures.append("error: " + err)
 			if T.failures.is_empty():
 				passed += 1
 				print("  PASS  %s::%s" % [f, method_name])

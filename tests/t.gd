@@ -3,10 +3,26 @@
 extends RefCounted
 
 static var failures: Array[String] = []
+## Engine/script errors containing one of these substrings don't fail the current test
+## (for tests that deliberately trigger a logged error, e.g. a damaged file).
+static var allowed_errors: Array[String] = []
 
 
 static func reset() -> void:
 	failures.clear()
+	allowed_errors.clear()
+
+
+## Lets the current test log errors containing `substring` without failing.
+static func allow_errors(substring: String) -> void:
+	allowed_errors.append(substring)
+
+
+static func is_allowed_error(err: String) -> bool:
+	for sub in allowed_errors:
+		if sub in err:
+			return true
+	return false
 
 
 static func ok(cond: bool, msg: String) -> void:
