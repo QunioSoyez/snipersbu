@@ -20,6 +20,8 @@ const TracerMathScript = preload("res://scripts/player/tracer_math.gd")
 @export_flags_3d_physics var hit_mask := 0b11
 
 var total_points := 0
+## Off = no shots at all (e.g. after the finish line)
+var enabled := true
 
 var _fire_pending := false
 
@@ -58,7 +60,7 @@ func resolve_shot(hit: Dictionary, ray_from: Vector3, ray_dir: Vector3) -> void:
 
 ## True if a shot is allowed right now.
 func can_fire(scoped: bool) -> bool:
-	return scoped or allow_hipfire
+	return enabled and (scoped or allow_hipfire)
 
 
 ## Scores a hit on `collider` at `hit_point` (ray_dir = shot direction, for aim-line scoring).

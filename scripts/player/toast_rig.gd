@@ -49,8 +49,13 @@ func _notification(what: int) -> void:
 	# Game paused (pause menu): drop the scope and zoom all the way out, so a right-button
 	# release missed while paused can't leave it stuck scoped.
 	if what == NOTIFICATION_PAUSED and is_node_ready():
-		_set_scoped(false)
-		camera.fov = base_fov
+		drop_scope()
+
+
+## Unscopes and snaps the zoom all the way out (pause, finish line).
+func drop_scope() -> void:
+	_set_scoped(false)
+	camera.fov = base_fov
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -8,6 +8,8 @@ extends CanvasLayer
 const TITLE_SCENE := "res://scenes/ui/title_screen.tscn"
 
 var is_open := false
+## Off = Esc and alt-tab do nothing (e.g. while the results screen is up)
+var enabled := true
 ## Changes scene: (path: String) -> void. Defaults to SceneTree.change_scene_to_file;
 ## tests swap in a recorder.
 var change_scene: Callable
@@ -35,7 +37,7 @@ func _ready() -> void:
 
 
 func open() -> void:
-	if is_open:
+	if is_open or not enabled:
 		return
 	is_open = true
 	get_tree().paused = true
@@ -67,7 +69,7 @@ func quit_to_title() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pause"):
+	if not enabled or not event.is_action_pressed("pause"):
 		return
 	get_viewport().set_input_as_handled()
 	if _how_to.visible or _settings.visible:

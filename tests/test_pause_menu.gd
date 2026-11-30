@@ -111,3 +111,25 @@ func test_rig_unscopes_when_paused() -> void:
 	T.ok(not rig.is_scoped, "scope released")
 	T.near(rig.camera.fov, rig.base_fov, "zoomed all the way out")
 	rig.free()
+
+
+func test_disabled_menu_ignores_esc_and_focus_out() -> void:
+	var m := _menu()
+	m.enabled = false
+	m._unhandled_input(_esc())
+	m.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	m.open()
+	T.ok(not m.is_open, "stays closed")
+	T.ok(not tree.paused, "game not paused")
+	_done(m)
+
+
+func test_rig_drop_scope() -> void:
+	var rig: Node3D = RigScene.instantiate()
+	tree.root.add_child(rig)
+	rig.is_scoped = true
+	rig.camera.fov = 15.0
+	rig.drop_scope()
+	T.ok(not rig.is_scoped, "scope released")
+	T.near(rig.camera.fov, rig.base_fov, "zoomed all the way out")
+	rig.free()

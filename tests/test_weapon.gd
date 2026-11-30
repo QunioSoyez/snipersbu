@@ -138,3 +138,11 @@ func test_real_surface_hit_aimed_at_center_scores_perfect() -> void:
 	T.eq(w.total_points, 100, "Perfect Toast from a real surface hit")
 	c.free()
 	w.free()
+
+
+func test_disabled_weapon_cannot_fire() -> void:
+	var w: Node = WeaponScript.new()
+	w.enabled = false
+	T.ok(not w.can_fire(true), "scoped: no")
+	T.ok(not w.can_fire(false), "hipfire: no")
+	w.free()
