@@ -1,0 +1,40 @@
+## Headless test runner. Finds res://tests/test_*.gd, runs every test_* method.
+## Run from the project folder:
+##   Godot_v4.6.2-stable_win64_console.exe --headless --path . -s res://tests/test_runner.gd
+## Exit code 0 = all passed, 1 = something failed.
+extends SceneTree
+
+const T = preload("res://tests/t.gd")
+
+
+func _initialize() -> void:
+	var passed := 0
+	var failed := 0
+	var files: Array[String] = []
+	for f in DirAccess.get_files_at("res://tests"):
+		if f.begins_with("test_") and f.ends_with(".gd") and f != "test_runner.gd":
+			files.append(f)
+	files.sort()
+
+	for f in files:
+		var script: GDScript = load("res://tests/" + f)
+		var suite: Object = script.new()
+		if "tree" in suite:
+			suite.tree = self
+		for m in script.get_script_method_list():
+			var method_name: String = m["name"]
+			if not method_name.begins_with("test_"):
+				continue
+			T.reset()
+			suite.call(method_name)
+			if T.failures.is_empty():
+				passed += 1
+				print("  PASS  %s::%s" % [f, method_name])
+			else:
+				failed += 1
+				print("  FAIL  %s::%s" % [f, method_name])
+				for msg in T.failures:
+					print("        - " + msg)
+
+	print("\n%d passed, %d failed" % [passed, failed])
+	quit(1 if failed > 0 else 0)
