@@ -18,6 +18,10 @@ func _initialize() -> void:
 
 	for f in files:
 		var script: GDScript = load("res://tests/" + f)
+		if script == null or not script.can_instantiate():
+			failed += 1
+			print("  FAIL  %s (could not load - see errors above)" % f)
+			continue
 		var suite: Object = script.new()
 		if "tree" in suite:
 			suite.tree = self
