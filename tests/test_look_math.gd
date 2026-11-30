@@ -22,3 +22,18 @@ func test_pitch_clamped_high() -> void:
 
 func test_inside_limits_unchanged() -> void:
 	T.eq(LookMathScript.clamp_look(42.0, 12.0, 100.0, -30.0, 45.0), Vector2(42, 12), "within limits")
+
+
+# look_delta: mouse motion (pixels) -> (yaw change, pitch change) in degrees.
+# Moving the mouse right/down turns right/looks down (negative); invert-Y flips pitch.
+
+func test_look_delta_normal() -> void:
+	T.eq(LookMathScript.look_delta(Vector2(10, 4), 0.5, false), Vector2(-5, -2), "normal")
+
+
+func test_look_delta_invert_y_flips_pitch_only() -> void:
+	T.eq(LookMathScript.look_delta(Vector2(10, 4), 0.5, true), Vector2(-5, 2), "inverted")
+
+
+func test_look_delta_no_motion() -> void:
+	T.eq(LookMathScript.look_delta(Vector2.ZERO, 1.0, true), Vector2.ZERO, "no motion")

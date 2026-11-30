@@ -61,9 +61,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion:
 		var motion := event as InputEventMouseMotion
-		var sens := mouse_sens * ZoomMathScript.sens_mult(camera.fov, base_fov)
-		var look := LookMathScript.clamp_look(yaw - motion.relative.x * sens, pitch - motion.relative.y * sens,
-				yaw_limit, pitch_min, pitch_max)
+		var sens := mouse_sens * ZoomMathScript.sens_mult(camera.fov, base_fov) * float(_setting("sensitivity", 1.0))
+		var d := LookMathScript.look_delta(motion.relative, sens, bool(_setting("invert_y", false)))
+		var look := LookMathScript.clamp_look(yaw + d.x, pitch + d.y, yaw_limit, pitch_min, pitch_max)
 		yaw = look.x
 		pitch = look.y
 		head.rotation_degrees.y = yaw
@@ -72,6 +72,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_set_scoped(true)
 	elif event.is_action_released("scope"):
 		_set_scoped(false)
+
+
+## A player setting from the Settings autoload, or `fallback` if it isn't loaded (headless tests).
+func _setting(key: String, fallback: Variant) -> Variant:
+	var settings = get_node_or_null("/root/Settings")  # untyped: the autoload has no class_name
+	return settings.get_value(key) if settings else fallback
 
 
 func _set_scoped(on: bool) -> void:
