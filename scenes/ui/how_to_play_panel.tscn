@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/how_to_play_panel.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2_theme"]
+
+[node name="HowToPlayPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+
+[node name="List" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="Center/Card/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.847, 0.42, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 64
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="Center/Card/List"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mouse — look around"
+
+[node name="Tip" type="Label" parent="Center/Card/List"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.847, 0.42, 1)
+text = "Hit dead center for PERFECT TOAST!"
+horizontal_alignment = 1
+
+[node name="Tiers" type="Label" parent="Center/Card/List"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PERFECT TOAST · 100"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="Center/Card/List"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BACK"
