@@ -8,6 +8,11 @@ const T = preload("res://tests/t.gd")
 
 
 func _initialize() -> void:
+	# Wait one frame so root is inside the tree (nodes added by tests get _ready()).
+	process_frame.connect(_run_all, CONNECT_ONE_SHOT)
+
+
+func _run_all() -> void:
 	var passed := 0
 	var failed := 0
 	var files: Array[String] = []
