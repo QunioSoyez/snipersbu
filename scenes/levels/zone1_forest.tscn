@@ -256,3 +256,39 @@ data = ExtResource("6_blob")
 [node name="Blob03" parent="Creatures" instance=ExtResource("5_creature")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.782, 0, 64.108)
 data = ExtResource("6_blob")
+
+[node name="Blob04" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.764, 0.8, 11.278)
+data = ExtResource("6_blob")
+
+[node name="Blob05" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.222, 0.79, 22.829)
+data = ExtResource("6_blob")
+
+[node name="Blob06" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.764, 0.9, -75.821)
+data = ExtResource("6_blob")
+
+[node name="Blob07" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.072, 0.95, -57.408)
+data = ExtResource("6_blob")
+
+[node name="Blob08" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.1, 0, -37.7)
+data = ExtResource("6_blob")
+
+[node name="Blob09" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.0, 0, 71.8)
+data = ExtResource("6_blob")
+
+[node name="Blob10" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.6, 0, -50.3)
+data = ExtResource("6_blob")
+
+[node name="Blob11" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, -110.0)
+data = ExtResource("6_blob")
+
+[node name="Blob12" parent="Creatures" instance=ExtResource("5_creature")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 0, -18.0)
+data = ExtResource("6_blob")
