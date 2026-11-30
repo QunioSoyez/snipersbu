@@ -84,7 +84,7 @@ results screen, shop, supply drops, Golden Crumb, sound, final art.
 
 - Shooting allowed **scoped and unscoped** for now (an export toggle to make it
   scoped-only later).
-- **One zoom level** (export var for FOV), scroll zoom deferred.
+- ~~One zoom level~~ → **Dynamic hold-to-zoom** (changed 2026-11-30, Michael): holding RMB eases FOV 75→15 over 1.5 s, release zooms out in 0.15 s, sensitivity scales with FOV, overlay on as soon as RMB is held. Scroll zoom still deferred.
 - **One-hit kills**, **unlimited ammo, no reload** in this slice.
 - **Placeholder scoring tiers** (fraction of target radius → points):
   Perfect Toast ≤10% → 100 · Great ≤30% → 50 · Good ≤60% → 25 · Edge → 10.

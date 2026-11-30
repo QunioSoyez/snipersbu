@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://assets/environment/rock_placeholder.tscn" id="4_rock"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/creature_base.tscn" id="5_creature"]
 [ext_resource type="Resource" path="res://assets/creatures/blob_placeholder.tres" id="6_blob"]
+[ext_resource type="PackedScene" path="res://scenes/player/toast_rig.tscn" id="7_rig"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.28, 0.55, 0.95, 1)
@@ -65,9 +66,7 @@ curve = SubResource("Curve3D_route")
 rotation_mode = 1
 script = ExtResource("1_rider")
 
-[node name="TempCamera" type="Camera3D" parent="Route/Rider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-current = true
+[node name="ToastRig" parent="Route/Rider" instance=ExtResource("7_rig")]
 
 [node name="Trees" type="Node3D" parent="."]
 
