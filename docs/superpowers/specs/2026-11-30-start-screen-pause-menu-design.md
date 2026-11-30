@@ -1,6 +1,6 @@
 # Sniper*SBU — Start Screen + Pause Menu Design
 
-Date: 2026-11-30 · Status: **Approved (2026-11-30)**
+Date: 2026-11-30 · Status: **Approved and implemented (2026-11-30)** — see §10
 Parent docs: `concepts/SniperSBU-Design.md`, `docs/superpowers/specs/2026-11-29-zone1-core-design.md`
 
 ## 1. Intent
@@ -159,3 +159,11 @@ with sensitivity multiplier and invert-Y; pause toggle (paused state, scope rese
 mode intent); title skip → finished state; "returning to title" skips the animation;
 How-to-Play tier text built from `Scoring.TIERS`. In-game checklist for the animation
 look, menu feel, and that no menu click ever fires a shot.
+
+## 10. As built (2026-11-30)
+
+- Built as designed (approach A). 87 headless tests.
+- Test runner: `T.allow_errors(substring)` lets a test expect a specific logged error (used for the damaged-settings-file test).
+- Panels have `focus_default()` so the menus can place keyboard focus.
+- `PauseMenu.level_path` (empty = current scene) and an injectable `change_scene` on both menus, so Restart / Quit to Title / Play are testable without switching scenes in the runner.
+- Diorama rocks use uniform scale: Jolt can't scale their sphere collision unevenly.

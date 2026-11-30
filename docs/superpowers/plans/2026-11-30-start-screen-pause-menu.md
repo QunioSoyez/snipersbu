@@ -43,7 +43,7 @@
   - `class_name SettingsData extends RefCounted`: `const SENS_MIN := 0.25`, `const SENS_MAX := 3.0`, `const DEFAULTS := {"sensitivity": 1.0, "invert_y": false, "fullscreen": false}`; `static func clamp_sensitivity(v: float) -> float`; `static func from_config(cfg: ConfigFile) -> Dictionary` (wrong type → default); `static func to_config(values: Dictionary) -> ConfigFile`; `static func load_file(path: String) -> Dictionary`; `static func save_file(values: Dictionary, path: String) -> Error`.
   - Autoload node `Settings` (`settings.gd`, extends Node, **no** class_name): `signal changed(values: Dictionary)`; `var save_path := "user://settings.cfg"`; `var values: Dictionary`; `func get_value(key: String) -> Variant`; `func set_value(key: String, value: Variant) -> void` (clamps sensitivity, saves, applies fullscreen, emits `changed`); `func reload() -> void` (load from `save_path` + apply). `_ready()` calls `reload()`. Fullscreen apply is skipped when `DisplayServer.get_name() == "headless"`.
 
-- [ ] **Step 1: Tests** (`tests/test_settings.gd`, temp file `user://test_settings.cfg`, removed at the end of each test)
+- [x] **Step 1: Tests** (`tests/test_settings.gd`, temp file `user://test_settings.cfg`, removed at the end of each test)
   - `clamp_sensitivity(0.1)` → 0.25; `(5.0)` → 3.0; `(1.3)` → 1.3
   - `load_file("user://does_not_exist.cfg")` == `DEFAULTS`
   - save `{"sensitivity": 2.0, "invert_y": true, "fullscreen": true}` then load → same dict
@@ -51,10 +51,10 @@
   - config with `controls/sensitivity = "abc"` → sensitivity 1.0, other keys default
   - config with `controls/sensitivity = 9.0` → 3.0
   - autoload script instance (`load("res://scripts/core/settings.gd").new()`, `save_path` = temp, `reload()`): `set_value("sensitivity", 0.1)` → `get_value` 0.25, `changed` emitted once, file on disk has 0.25
-- [ ] **Step 2: Run → fail** (scripts missing).
-- [ ] **Step 3: Implement** both scripts; edit `project.godot`.
-- [ ] **Step 4: Michael opens the editor once** (new class_name + autoload; Project Settings → Globals shows `Settings`). **Run → all pass.**
-- [ ] **Step 5: Commit:** `Add saved settings (sensitivity, invert-Y, fullscreen) and 1080p stretch`
+- [x] **Step 2: Run → fail** (scripts missing).
+- [x] **Step 3: Implement** both scripts; edit `project.godot`.
+- [x] **Step 4: Michael opens the editor once** (new class_name + autoload; Project Settings → Globals shows `Settings`). **Run → all pass.**
+- [x] **Step 5: Commit:** `Add saved settings (sensitivity, invert-Y, fullscreen) and 1080p stretch`
 
 ### Task 2: Look uses settings (sensitivity multiplier, invert-Y)
 
@@ -65,11 +65,11 @@
 - Consumes: `Settings.get_value("sensitivity")`, `("invert_y")` via `get_node_or_null("/root/Settings")`; defaults 1.0 / false when absent.
 - Produces: `LookMath.look_delta(motion: Vector2, sens: float, invert_y: bool) -> Vector2` = (yaw change, pitch change) in degrees.
 
-- [ ] **Step 1: Tests:** `look_delta(Vector2(10, 4), 0.5, false)` → `(-5, -2)`; `look_delta(Vector2(10, 4), 0.5, true)` → `(-5, 2)`; `look_delta(Vector2.ZERO, 1.0, true)` → `(0, 0)`.
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement** `look_delta`; in `ToastRig` motion handling use `sens = mouse_sens * sens_mult(fov) * <setting sensitivity>` and `look_delta(...)`, then `clamp_look` as now.
-- [ ] **Step 4: Run → all pass.** F5: Esc still frees mouse (until Task 4); look feels unchanged at 1.0.
-- [ ] **Step 5: Commit:** `Apply sensitivity and invert-Y settings to free-look`
+- [x] **Step 1: Tests:** `look_delta(Vector2(10, 4), 0.5, false)` → `(-5, -2)`; `look_delta(Vector2(10, 4), 0.5, true)` → `(-5, 2)`; `look_delta(Vector2.ZERO, 1.0, true)` → `(0, 0)`.
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement** `look_delta`; in `ToastRig` motion handling use `sens = mouse_sens * sens_mult(fov) * <setting sensitivity>` and `look_delta(...)`, then `clamp_look` as now.
+- [x] **Step 4: Run → all pass.** F5: Esc still frees mouse (until Task 4); look feels unchanged at 1.0.
+- [x] **Step 5: Commit:** `Apply sensitivity and invert-Y settings to free-look`
 
 ### Task 3: Menu theme + shared panels (How to Play, Settings)
 
@@ -83,11 +83,11 @@
   - `class_name HowToPlayPanel extends Control`: `signal back_pressed`; `static func tier_lines() -> PackedStringArray` → `["PERFECT TOAST · 100", "GREAT · 50", "GOOD · 25", "EDGE · 10"]` built from `Scoring`. Controls text exactly: `Mouse — look around`, `Hold right mouse — scope (keep holding to zoom in)`, `Left mouse — fire`, `Esc — pause`, then `Hit dead center for PERFECT TOAST!`. A BACK button emits `back_pressed`.
   - `class_name SettingsPanel extends Control`: `signal back_pressed`; `var settings: Node` (if null at `_ready`, uses `/root/Settings`); `func refresh() -> void` (controls show current values); `static func sens_label(v: float) -> String` → `"%.2f×"`; slider range 0.25–3.0 step 0.05 → `settings.set_value("sensitivity", v)`; Invert Y / Fullscreen checkboxes → `set_value`. BACK emits `back_pressed`.
 
-- [ ] **Step 1: Tests:** `tier_lines()` equals the array above; `sens_label(1.0)` == `"1.00×"`, `sens_label(0.25)` == `"0.25×"`; SettingsPanel with an injected settings node (Task 1 script, temp `save_path`): after `refresh()` slider shows 1.0; setting the slider to 2.0 → `settings.get_value("sensitivity")` == 2.0 and label `"2.00×"`; toggling Invert Y → `get_value("invert_y")` true; pressing BACK (`.pressed.emit()`) on either panel emits `back_pressed` once.
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement** theme + both panels (centered card, title label, content, BACK).
-- [ ] **Step 4: Michael opens the editor once. Run → all pass.** Open each panel scene in the editor and eyeball it.
-- [ ] **Step 5: Commit:** `Add menu theme and shared How to Play / Settings panels`
+- [x] **Step 1: Tests:** `tier_lines()` equals the array above; `sens_label(1.0)` == `"1.00×"`, `sens_label(0.25)` == `"0.25×"`; SettingsPanel with an injected settings node (Task 1 script, temp `save_path`): after `refresh()` slider shows 1.0; setting the slider to 2.0 → `settings.get_value("sensitivity")` == 2.0 and label `"2.00×"`; toggling Invert Y → `get_value("invert_y")` true; pressing BACK (`.pressed.emit()`) on either panel emits `back_pressed` once.
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement** theme + both panels (centered card, title label, content, BACK).
+- [x] **Step 4: Michael opens the editor once. Run → all pass.** Open each panel scene in the editor and eyeball it.
+- [x] **Step 5: Commit:** `Add menu theme and shared How to Play / Settings panels`
 
 ### Task 4: Pause menu (replaces Esc-frees-mouse)
 
@@ -99,17 +99,17 @@
 - Consumes: Task 3 panels; `TITLE_SCENE := "res://scenes/ui/title_screen.tscn"` (exists after Task 5; QUIT TO TITLE tested via injection).
 - Produces: `class_name PauseMenu extends CanvasLayer` (layer 10, `process_mode = PROCESS_MODE_ALWAYS`, dim `ColorRect` + list + panels): `var is_open: bool`; `func open() -> void` (pause tree, mouse visible, show list, focus RESUME); `func close() -> void` (hide, unpause, mouse captured); `func restart() -> void`; `func quit_to_title() -> void`; `var change_scene: Callable` (default `get_tree().change_scene_to_file`; tests inject a recorder; `restart` passes `get_tree().current_scene.scene_file_path`). Esc (`pause` action): panel open → back to list; else list open → `close()`; else `open()`. `NOTIFICATION_APPLICATION_FOCUS_OUT` → `open()` only if not open.
 
-- [ ] **Step 1: Tests** (instance `pause_menu.tscn` under `tree.root`; always unpause at test end):
+- [x] **Step 1: Tests** (instance `pause_menu.tscn` under `tree.root`; always unpause at test end):
   - `open()` → `tree.paused` true, `is_open` true; `close()` → paused false, `is_open` false
   - Esc event (`InputEventAction` `pause`, pressed) when closed → open; again → closed
   - open, show settings panel, Esc → still paused, list visible, panel hidden (Review Focus 2)
   - open, focus-out notification → still open/paused; closed, focus-out → opens (Review Focus 3)
   - `restart()` / `quit_to_title()` with injected recorder: recorder sees `tree.paused == false` at call time and the right path (Review Focus 4)
   - rig (`toast_rig.tscn` instance): set `is_scoped = true`, `camera.fov = 15`, send `NOTIFICATION_PAUSED` → `is_scoped` false, `fov` == `base_fov` (Review Focus 1)
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement** pause menu; edit rig; instance in Zone 1 (remind Michael: Reload if editor open).
-- [ ] **Step 4: Run → all pass.** F5: Esc freezes everything, buttons + keyboard work, Resume/Esc resumes with no shot fired, alt-tab pauses, Settings changes look feel live, Restart resets points. (Quit to Title errors until Task 5 — expected.)
-- [ ] **Step 5: Commit:** `Add pause menu: freeze, resume, restart, settings, how to play`
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement** pause menu; edit rig; instance in Zone 1 (remind Michael: Reload if editor open).
+- [x] **Step 4: Run → all pass.** F5: Esc freezes everything, buttons + keyboard work, Resume/Esc resumes with no shot fired, alt-tab pauses, Settings changes look feel live, Restart resets points. (Quit to Title errors until Task 5 — expected.)
+- [x] **Step 5: Commit:** `Add pause menu: freeze, resume, restart, settings, how to play`
 
 ### Task 5: Title screen + toaster-pop logo + main scene
 
@@ -121,16 +121,26 @@
 - Consumes: Task 3 panels/theme; zone path `res://scenes/levels/zone1_forest.tscn`; placeholder tree/rock/creature scenes.
 - Produces: `class_name TitleScreen extends Node`: `static var intro_played := false`; `var intro_done: bool`; `signal intro_finished`; `func skip_intro() -> void` (kill tweens, final layout, buttons visible, focus PLAY, `intro_played = true`); `var change_scene: Callable` (as PauseMenu); `static func orbit_position(center: Vector3, radius: float, height: float, angle: float) -> Vector3` = `center + Vector3(cos(angle) * radius, height, sin(angle) * radius)`. Scene: 3D diorama (environment, sun, ground, ~6 trees, 2 rocks, 2 blobs, orbiting `Camera3D`) + UI `CanvasLayer`: `LogoClip` (`clip_contents`, bottom edge at the title text's middle) → `Logo` TextureRect; `TitleText` label drawn in front; `Subtitle` "Special Bread Unit"; button list; panels. Mouse visible. PLAY → `change_scene.call(zone path)`; QUIT → `get_tree().quit()`; Esc in a panel → back.
 
-- [ ] **Step 1: Tests:** `orbit_position(Vector3.ZERO, 10, 3, 0)` → `(10, 3, 0)`, angle `PI/2` → `(0, 3, 10)` (near); with `intro_played = false`, instance → `intro_done` false; `skip_intro()` → `intro_done` true, `intro_played` true, button list `modulate.a` == 1, `intro_finished` emitted once; an `InputEventKey` (pressed) during the intro skips it; with `intro_played = true`, instance → `intro_done` true immediately; PLAY pressed with injected recorder → zone path. Reset `intro_played` after each test.
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement** logo SVG, scene, script (tweens per Global Constraints: logo from fully below the clip line up past its final spot with `TRANS_BACK`/`EASE_OUT`, scale squash 1.15×0.85 → 1, small rotation wobble); set main scene.
-- [ ] **Step 4: Michael opens the editor once** (new image + class_name). **Run → all pass.** F5: pop looks like toast from a toaster, skip works, Play → forest, pause → Quit to Title → title already finished.
-- [ ] **Step 5: Commit:** `Add title screen with toaster-pop logo; make it the main scene`
+- [x] **Step 1: Tests:** `orbit_position(Vector3.ZERO, 10, 3, 0)` → `(10, 3, 0)`, angle `PI/2` → `(0, 3, 10)` (near); with `intro_played = false`, instance → `intro_done` false; `skip_intro()` → `intro_done` true, `intro_played` true, button list `modulate.a` == 1, `intro_finished` emitted once; an `InputEventKey` (pressed) during the intro skips it; with `intro_played = true`, instance → `intro_done` true immediately; PLAY pressed with injected recorder → zone path. Reset `intro_played` after each test.
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement** logo SVG, scene, script (tweens per Global Constraints: logo from fully below the clip line up past its final spot with `TRANS_BACK`/`EASE_OUT`, scale squash 1.15×0.85 → 1, small rotation wobble); set main scene.
+- [x] **Step 4: Michael opens the editor once** (new image + class_name). **Run → all pass.** F5: pop looks like toast from a toaster, skip works, Play → forest, pause → Quit to Title → title already finished.
+- [x] **Step 5: Commit:** `Add title screen with toaster-pop logo; make it the main scene`
 
 ### Task 6: Full playtest + docs
 
 **Files:** Modify project doc `C:\0projects\_project_doc_hub\qs-wiki-backup\projects\snipersbu\snipersbu.md` (Status, Files, How to use, Tunables), spec §"As built" if anything changed.
 
-- [ ] **Step 1: Checklist** (F5, then an exported-feel run fullscreen): launch → pop → menu by keyboard only; How to Play/Settings/Back/Esc on title; set sensitivity 2.0 + invert-Y, quit, relaunch → kept; ride: Esc mid-scope → unscoped; Resume by click → no tracer/shot; alt-tab → paused; Restart → 0 PTS; Quit to Title → no replay of pop; fullscreen toggle both ways; no errors in Output.
-- [ ] **Step 2: Run tests → all pass.** Update docs.
-- [ ] **Step 3: Commit:** `Update docs for start screen and pause menu`
+- [x] **Step 1: Checklist** (F5, then an exported-feel run fullscreen): launch → pop → menu by keyboard only; How to Play/Settings/Back/Esc on title; set sensitivity 2.0 + invert-Y, quit, relaunch → kept; ride: Esc mid-scope → unscoped; Resume by click → no tracer/shot; alt-tab → paused; Restart → 0 PTS; Quit to Title → no replay of pop; fullscreen toggle both ways; no errors in Output.
+- [x] **Step 2: Run tests → all pass.** Update docs.
+- [x] **Step 3: Commit:** `Update docs for start screen and pause menu`
+
+---
+
+## Execution notes (completed 2026-11-30)
+
+All 6 tasks done; 87/87 headless tests pass; in-game checks passed. Deviations:
+- **Task 1:** added `T.allow_errors(substring)` to `tests/t.gd` + a check in the runner, so the damaged-file test can expect Godot's ConfigFile parse error.
+- **Task 3:** panels also got `focus_default()` for keyboard focus; `SettingsPanel.settings` is untyped (the autoload has no class_name).
+- **Task 4:** `PauseMenu.level_path` added (RESTART path; empty = current scene) so the test doesn't need a current scene.
+- **Task 5:** first run failed 6 tests: the diorama rocks had non-uniform scale, which Jolt rejects for sphere shapes (logged error). Fixed with uniform scale + rotation.
