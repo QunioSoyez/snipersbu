@@ -40,14 +40,14 @@
 **Interfaces:**
 - Produces: `RailRider`: `signal reached_end`; `@export var start_progress := 0.0` (applied in `_ready`); `var finished := false`. Emits once when not looping and progress reaches the baked length; afterwards does nothing.
 
-- [ ] **Step 1: Tests** (a `Path3D` with a straight 2-point curve (0,0,0)→(0,0,-10) under `tree.root`, rider child; drive with `rider._physics_process(delta)`):
+- [x] **Step 1: Tests** (a `Path3D` with a straight 2-point curve (0,0,0)→(0,0,-10) under `tree.root`, rider child; drive with `rider._physics_process(delta)`):
   - `loop_route=false`, `speed=4`, `start_progress=2` → after `_ready` progress ≈ 2
   - from progress 2: `_physics_process(1.0)` ×3 → `reached_end` emitted exactly once, `finished` true, progress ≈ 10
   - `loop_route=true`, `_physics_process(1.0)` ×5 → never emitted
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run → all pass.**
-- [ ] **Step 5: Commit:** `Add RailRider reached_end signal and start offset`
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run → all pass.**
+- [x] **Step 5: Commit:** `Add RailRider reached_end signal and start offset`
 
 ### Task 2: Run tally + best score (pure logic)
 
@@ -57,11 +57,11 @@
 - Produces:
   - `class_name RunTally extends RefCounted`: `var points/shots/hits/perfects: int`, `var frozen: bool`; `func record_shot() -> void`; `func record_hit(result: Dictionary) -> void` (adds `points`, `hits`, perfects if tier `"Perfect Toast"`); `func freeze() -> void` (later records ignored); `func summary(creatures: int) -> Dictionary` → `{"points","shots","hits","creatures","accuracy","perfects"}`; `static func accuracy_pct(hits: int, shots: int) -> int`.
   - `class_name BestScore extends RefCounted`: `const PATH := "user://scores.cfg"`; `static func load_best(path: String, zone: String) -> int`; `static func save_best(path: String, zone: String, value: int) -> Error`; `static func is_new_best(points: int, best: int) -> bool`.
-- [ ] **Step 1: Tests:** `accuracy_pct(3,4)`=75, `(2,3)`=67, `(0,0)`=0, `(1,3)`=33; tally: 4 shots, hits Perfect 100 + Great 50 + Perfect 100 → summary(12) = `{"points":250,"shots":4,"hits":3,"creatures":12,"accuracy":75,"perfects":2}`; after `freeze()`, `record_shot()` + `record_hit(Perfect 100)` change nothing. Best: missing file → 0; save 1410 then load → 1410; garbage file (`T.allow_errors("ConfigFile")`) → 0; `controls`-style wrong type (`best="abc"`) → 0; `is_new_best(1245,1410)` false, `(1500,1410)` true, `(0,0)` false, `(10,0)` true. Temp file `user://test_scores.cfg`.
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Michael opens the editor once. Run → all pass.**
-- [ ] **Step 5: Commit:** `Add run tally and best-score file`
+- [x] **Step 1: Tests:** `accuracy_pct(3,4)`=75, `(2,3)`=67, `(0,0)`=0, `(1,3)`=33; tally: 4 shots, hits Perfect 100 + Great 50 + Perfect 100 → summary(12) = `{"points":250,"shots":4,"hits":3,"creatures":12,"accuracy":75,"perfects":2}`; after `freeze()`, `record_shot()` + `record_hit(Perfect 100)` change nothing. Best: missing file → 0; save 1410 then load → 1410; garbage file (`T.allow_errors("ConfigFile")`) → 0; `controls`-style wrong type (`best="abc"`) → 0; `is_new_best(1245,1410)` false, `(1500,1410)` true, `(0,0)` false, `(10,0)` true. Temp file `user://test_scores.cfg`.
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Michael opens the editor once. Run → all pass.**
+- [x] **Step 5: Commit:** `Add run tally and best-score file`
 
 ### Task 3: Switches to stop the weapon and pause menu after the finish
 
@@ -69,11 +69,11 @@
 
 **Interfaces:**
 - Produces: `Weapon.enabled := true` (`can_fire()` false when off); `PauseMenu.enabled := true` (when false: Esc and focus-out do nothing; `open()` does nothing); `ToastRig.drop_scope() -> void` (unscope + FOV to base; the pause notification uses it too).
-- [ ] **Step 1: Tests:** weapon `enabled=false` → `can_fire(true)` and `can_fire(false)` false; pause menu `enabled=false` → Esc event and focus-out leave it closed and `tree.paused` false; rig `drop_scope()` → `is_scoped` false, fov == base.
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run → all pass.**
-- [ ] **Step 5: Commit:** `Add enable switches for weapon and pause menu; ToastRig.drop_scope`
+- [x] **Step 1: Tests:** weapon `enabled=false` → `can_fire(true)` and `can_fire(false)` false; pause menu `enabled=false` → Esc event and focus-out leave it closed and `tree.paused` false; rig `drop_scope()` → `is_scoped` false, fov == base.
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Run → all pass.**
+- [x] **Step 5: Commit:** `Add enable switches for weapon and pause menu; ToastRig.drop_scope`
 
 ### Task 4: Finish line scene
 
@@ -81,11 +81,11 @@
 
 **Interfaces:**
 - Produces: `class_name FinishLine extends Node3D`: `signal ribbon_broken`; `var is_broken: bool`; `func break_ribbon() -> void` (once: halves `RibbonLeft`/`RibbonRight` swing down/out ~0.5 s, one-shot 3D confetti `Confetti`). Ribbon spans local X (track crosses local Z), ~8 m between two posts, ribbon ~2.6 m high, `Label3D` "FINISH" sign above; no collision nodes.
-- [ ] **Step 1: Tests:** `break_ribbon()` twice → `ribbon_broken` once, `is_broken` true; scene has no `CollisionShape3D`/`CollisionObject3D` descendants.
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement** (checkered posts, red/white ribbon, toast-colored sign).
-- [ ] **Step 4: Michael opens editor once; eyeball scene. Run → all pass.**
-- [ ] **Step 5: Commit:** `Add finish line with breakable ribbon and confetti`
+- [x] **Step 1: Tests:** `break_ribbon()` twice → `ribbon_broken` once, `is_broken` true; scene has no `CollisionShape3D`/`CollisionObject3D` descendants.
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement** (checkered posts, red/white ribbon, toast-colored sign).
+- [x] **Step 4: Michael opens editor once; eyeball scene. Run → all pass.**
+- [x] **Step 5: Commit:** `Add finish line with breakable ribbon and confetti`
 
 ### Task 5: Results screen (score on toast)
 
@@ -94,11 +94,11 @@
 **Interfaces:**
 - Consumes: summary dict from Task 2; theme `assets/ui/menu_theme.tres`.
 - Produces: `class_name ResultsScreen extends CanvasLayer` (hidden until shown): `func show_results(summary: Dictionary, best: int, new_best: bool) -> void`; `func skip_anim() -> void`; `var anim_done: bool`; `var change_scene: Callable`; `static func format_points(n: int) -> String` (`1245`→`"1,245"`, `0`→`"0"`, `1000000`→`"1,000,000"`). Labels `%Total`, `%Creatures`, `%Accuracy`, `%Perfects`, `%Best`; buttons `%PlayAgainButton`, `%TitleButton`; `%Toast` (TextureRect); 2D confetti `CPUParticles2D` from both bottom corners. PLAY AGAIN → `res://scenes/levels/zone1_forest.tscn`, TITLE → `res://scenes/ui/title_screen.tscn`.
-- [ ] **Step 1: Tests:** `format_points` cases; `show_results({"points":1245,"shots":12,"hits":9,"creatures":12,"accuracy":75,"perfects":3}, 1410, false)` → visible, `%Total` `"1,245 PTS"`, `%Creatures` `"9 / 12"`, `%Accuracy` `"75%"`, `%Perfects` `"3"`, `%Best` `"BEST: 1,410"`; with `new_best=true` → `%Best` `"NEW BEST!"`; `skip_anim()` → `anim_done`, buttons `modulate.a` 1; key press during anim skips; PLAY AGAIN / TITLE with recorder → paths above.
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: Michael opens editor once (new SVG + class). Run → all pass.** Eyeball the scene.
-- [ ] **Step 5: Commit:** `Add results screen: score on toast with confetti`
+- [x] **Step 1: Tests:** `format_points` cases; `show_results({"points":1245,"shots":12,"hits":9,"creatures":12,"accuracy":75,"perfects":3}, 1410, false)` → visible, `%Total` `"1,245 PTS"`, `%Creatures` `"9 / 12"`, `%Accuracy` `"75%"`, `%Perfects` `"3"`, `%Best` `"BEST: 1,410"`; with `new_best=true` → `%Best` `"NEW BEST!"`; `skip_anim()` → `anim_done`, buttons `modulate.a` 1; key press during anim skips; PLAY AGAIN / TITLE with recorder → paths above.
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement.**
+- [x] **Step 4: Michael opens editor once (new SVG + class). Run → all pass.** Eyeball the scene.
+- [x] **Step 5: Commit:** `Add results screen: score on toast with confetti`
 
 ### Task 6: Wire Zone 1 (one lap → finish → results)
 
@@ -107,18 +107,28 @@
 **Interfaces:**
 - Consumes: Tasks 1–5.
 - Produces: `class_name Zone1 extends Node3D`: `var tally: RunTally`; `var best_path := BestScore.PATH`; `var finished: bool`; `func finish() -> void` (idempotent: freeze tally, `weapon.enabled=false`, `rig.drop_scope()`, HUD hidden, mouse visible, `pause_menu.enabled=false`, `finish_line.break_ribbon()`, load best → `is_new_best` → save if new → `results.show_results(tally.summary(creature_count), best_shown, new_best)` where `best_shown` = the new value when beaten, else the old). `creature_count` = children of `Creatures` at `_ready`. Rider `reached_end` → `finish()`.
-- [ ] **Step 1: Tests** (instance `zone1_forest.tscn`, `best_path` = temp file, removed after; free scene, unpause):
+- [x] **Step 1: Tests** (instance `zone1_forest.tscn`, `best_path` = temp file, removed after; free scene, unpause):
   - `creature_count` == 12
   - emit weapon `shot_fired` ×2 and `hit_scored({"tier":"Perfect Toast","points":100})` ×1, then `finish()` → results visible, `%Total` `"100 PTS"`, `%Accuracy` `"50%"`, `%Best` `"NEW BEST!"`, file best 100, `weapon.enabled` false, `PauseMenu.enabled` false, HUD hidden
   - `finish()` again + another `hit_scored` → `%Total` still `"100 PTS"`, `ribbon_broken` count 1
   - fresh scene with file best 500 and a 100-pt run → `%Best` `"BEST: 500"`, file still 500
   - 0-shot run → `%Accuracy` `"0%"`, no NEW BEST, file not created
-- [ ] **Step 2: Run → fail.**
-- [ ] **Step 3: Implement + scene edits** (Reload reminder).
-- [ ] **Step 4: Run → all pass.** F5: full lap, ribbon placement and snap, confetti, toast pop, NEW BEST then a worse run shows BEST, PLAY AGAIN / TITLE, Esc/alt-tab ignored at results, no Output errors.
-- [ ] **Step 5: Commit:** `Zone 1 ends at the finish line and shows results`
+- [x] **Step 2: Run → fail.**
+- [x] **Step 3: Implement + scene edits** (Reload reminder).
+- [x] **Step 4: Run → all pass.** F5: full lap, ribbon placement and snap, confetti, toast pop, NEW BEST then a worse run shows BEST, PLAY AGAIN / TITLE, Esc/alt-tab ignored at results, no Output errors.
+- [x] **Step 5: Commit:** `Zone 1 ends at the finish line and shows results`
 
 ### Task 7: Docs
 
 **Files:** project doc (Status, Files, How to use, Tunables, Decisions), spec "As built", plan execution notes.
-- [ ] **Step 1:** Update docs. **Step 2:** Run tests → all pass. **Step 3: Commit:** `Update docs for finish line and results`
+- [x] **Step 1:** Update docs. **Step 2:** Run tests → all pass. **Step 3: Commit:** `Update docs for finish line and results`
+
+---
+
+## Execution notes (completed 2026-11-30)
+
+All 7 tasks done; 119/119 tests pass; in-game lap passed. Deviations:
+- Task 1/3/6: tests that touch not-yet-existing members fail one by one (runtime errors) instead of the whole file; expected, plus leak warnings until green.
+- Task 5: toast animates a child `Pop` of the centered `ToastHolder` (rest y = 0) instead of the holder itself.
+- Task 6: FinishLine placed at (60, 0, 3), 3 m past the path end (vehicle nose).
+- Before this plan: rock collision changed to a convex hull (Jolt uneven-scale errors), `tests/test_environment.gd`.

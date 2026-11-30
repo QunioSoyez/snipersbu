@@ -1,6 +1,6 @@
 # Sniper*SBU — Finish Line + Results (Final Score) Design
 
-Date: 2026-11-30 · Status: **Approved (2026-11-30)**
+Date: 2026-11-30 · Status: **Approved and implemented (2026-11-30)** — see §10
 Parent docs: `concepts/SniperSBU-Design.md`, `docs/superpowers/specs/2026-11-30-start-screen-pause-menu-design.md`
 
 ## 1. Intent
@@ -146,3 +146,10 @@ skip → end state, PLAY AGAIN / TITLE with an injected scene changer; pause men
 ignores Esc/focus-out when disabled; weapon ignores fire when disabled.
 In-game: ribbon placement and snap, confetti, toast pop, a full lap with a NEW BEST
 then a worse run showing BEST.
+
+## 10. As built (2026-11-30)
+
+- Built as designed (approach A). 119 headless tests; full lap checked in-game.
+- The finish line stands 3 m past the route's end point (60, 0, 3), so the T.O.A.S.T.'s nose meets the ribbon as the ride stops.
+- `ToastRig.drop_scope()` (public) is used by the pause notification and the finish.
+- The results toast slides inside a centered holder (`ToastHolder/Pop`), so its resting spot is exact at any window size.
