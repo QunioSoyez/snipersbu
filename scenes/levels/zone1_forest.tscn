@@ -8,6 +8,9 @@
 [ext_resource type="Resource" path="res://assets/creatures/blob_placeholder.tres" id="6_blob"]
 [ext_resource type="PackedScene" path="res://scenes/player/toast_rig.tscn" id="7_rig"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_pause"]
+[ext_resource type="Script" path="res://scripts/levels/zone1.gd" id="9_zone"]
+[ext_resource type="PackedScene" path="res://scenes/levels/finish_line.tscn" id="10_finish"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results_screen.tscn" id="11_results"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.28, 0.55, 0.95, 1)
@@ -42,6 +45,7 @@ _data = {
 point_count = 25
 
 [node name="Zone1Forest" type="Node3D"]
+script = ExtResource("9_zone")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_main")
@@ -66,6 +70,8 @@ curve = SubResource("Curve3D_route")
 [node name="Rider" type="PathFollow3D" parent="Route"]
 rotation_mode = 1
 script = ExtResource("1_rider")
+loop_route = false
+start_progress = 8.0
 
 [node name="ToastRig" parent="Route/Rider" instance=ExtResource("7_rig")]
 
@@ -295,3 +301,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 0, -18.0)
 data = ExtResource("6_blob")
 
 [node name="PauseMenu" parent="." instance=ExtResource("8_pause")]
+
+[node name="FinishLine" parent="." instance=ExtResource("10_finish")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 3)
+
+[node name="ResultsScreen" parent="." instance=ExtResource("11_results")]
