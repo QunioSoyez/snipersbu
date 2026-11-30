@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/creature_base.tscn" id="5_creature"]
 [ext_resource type="Resource" path="res://assets/creatures/blob_placeholder.tres" id="6_blob"]
 [ext_resource type="PackedScene" path="res://scenes/player/toast_rig.tscn" id="7_rig"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_pause"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.28, 0.55, 0.95, 1)
@@ -292,3 +293,5 @@ data = ExtResource("6_blob")
 [node name="Blob12" parent="Creatures" instance=ExtResource("5_creature")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 0, -18.0)
 data = ExtResource("6_blob")
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_pause")]

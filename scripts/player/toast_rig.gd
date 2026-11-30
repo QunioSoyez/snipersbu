@@ -45,21 +45,21 @@ func _process(delta: float) -> void:
 	camera.fov = ZoomMathScript.step_fov(camera.fov, target, span / maxf(time, 0.001), delta)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+func _notification(what: int) -> void:
+	# Game paused (pause menu): drop the scope and zoom all the way out, so a right-button
+	# release missed while paused can't leave it stuck scoped.
+	if what == NOTIFICATION_PAUSED and is_node_ready():
+		_set_scoped(false)
+		camera.fov = base_fov
 
-	# Click while the mouse is free: recapture and eat the click so it doesn't fire.
-	if not captured:
-		if event is InputEventMouseButton and event.pressed:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			get_viewport().set_input_as_handled()
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Esc / pausing is handled by the PauseMenu; while the game is paused this node
+	# gets no input at all. Ignore anything that arrives while the mouse is free.
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 
-	if event.is_action_pressed("pause"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		_set_scoped(false)
-		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion:
+	if event is InputEventMouseMotion:
 		var motion := event as InputEventMouseMotion
 		var sens := mouse_sens * ZoomMathScript.sens_mult(camera.fov, base_fov) * float(_setting("sensitivity", 1.0))
 		var d := LookMathScript.look_delta(motion.relative, sens, bool(_setting("invert_y", false)))
