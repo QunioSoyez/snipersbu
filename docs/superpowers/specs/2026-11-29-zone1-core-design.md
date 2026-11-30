@@ -1,6 +1,6 @@
 # Sniper*SBU — Zone 1 Core Gameplay Design (Steps 1–3)
 
-Date: 2026-11-29 · Status: **Draft, awaiting Michael's approval**
+Date: 2026-11-29 · Status: **Approved and implemented (2026-11-30)** — see §8 for changes made during the build
 Parent doc: `concepts/SniperSBU-Design.md`
 
 ## 1. Intent
@@ -94,3 +94,12 @@ results screen, shop, supply drops, Golden Crumb, sound, final art.
 ## 7. Left to the builder
 
 Exact node names, gray-box layout of the route, particle look, HUD font/placement.
+
+## 8. As built (changes during implementation, 2026-11-30)
+
+- **Scope:** dynamic hold-to-zoom instead of one instant zoom level (see §6): FOV eases 75 → 15 over 1.5 s while RMB is held, zooms out in 0.15 s on release, sensitivity scales with FOV, overlay shows as soon as RMB is held.
+- **Visible shot (added):** tracer streak from a barrel offset to the hit point (or max range) plus a small dust puff on any hit. Hit detection is still instant (hitscan); scoring unchanged.
+- **Rail speed:** 4.2 m/s (was ~6 m/s); one lap ≈ 76 s.
+- **Creatures:** 12 placeholder blobs placed 21–70 m from the route (on rocks, between trees, open ground).
+- **Tests:** headless runner now fails any test that prints an engine/script error (previously a test that errored out partway counted as a pass).
+- **Scoring fix (post-review):** the offset is now the distance from the creature's center to the aim line (shot ray), not to the hit point. A ray always hits the sphere hitbox on its surface, so the hit-point distance was always about one radius and every hit scored Edge.

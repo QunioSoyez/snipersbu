@@ -53,7 +53,7 @@ func _physics_process(_delta: float) -> void:
 func resolve_shot(hit: Dictionary, ray_from: Vector3, ray_dir: Vector3) -> void:
 	shot_fired.emit(TracerMathScript.shot_end(hit, ray_from, ray_dir, range_m), not hit.is_empty())
 	if not hit.is_empty():
-		handle_hit(hit["collider"], hit["position"])
+		handle_hit(hit["collider"], hit["position"], ray_dir)
 
 
 ## True if a shot is allowed right now.
@@ -61,12 +61,13 @@ func can_fire(scoped: bool) -> bool:
 	return scoped or allow_hipfire
 
 
-## Scores a hit on `collider` at `hit_point`. Returns {"tier", "points"} for a creature
-## hit that counted, or {} for anything else (terrain, nothing, an already-dying creature).
-func handle_hit(collider: Object, hit_point: Vector3) -> Dictionary:
+## Scores a hit on `collider` at `hit_point` (ray_dir = shot direction, for aim-line scoring).
+## Returns {"tier", "points"} for a creature hit that counted, or {} for anything else
+## (terrain, nothing, an already-dying creature).
+func handle_hit(collider: Object, hit_point: Vector3, ray_dir := Vector3.ZERO) -> Dictionary:
 	if not (collider is CreatureScript):
 		return {}
-	var result: Dictionary = collider.take_hit(hit_point)
+	var result: Dictionary = collider.take_hit(hit_point, ray_dir)
 	if result.is_empty():
 		return {}
 	total_points += int(result["points"])

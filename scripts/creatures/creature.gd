@@ -30,11 +30,14 @@ func _ready() -> void:
 
 
 ## Returns {"tier", "points"} for a scoring hit, or {} if already dead.
-func take_hit(hit_point: Vector3) -> Dictionary:
+## ray_dir: the shot's direction, so the score uses how close the aim line passes to
+## the center (see Scoring.ray_offset). Leave it out to score the hit point's distance.
+func take_hit(hit_point: Vector3, ray_dir := Vector3.ZERO) -> Dictionary:
 	if _dead:
 		return {}
 	var radius := data.radius if data else 0.0
-	var result := ScoringScript.score_hit(hit_point.distance_to(_center.global_position), radius)
+	var result := ScoringScript.score_hit(
+			ScoringScript.ray_offset(_center.global_position, hit_point, ray_dir), radius)
 	_hp -= 1
 	if _hp <= 0:
 		_die(result)

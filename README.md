@@ -25,7 +25,15 @@ You lead the **Sniper*SBU**, riding on top of the **T.O.A.S.T.**, an all-terrain
 | **T.O.A.S.T.** | Tactical Offensive Assault & Suppression Transport |
 
 ### Status
-🚧 Early development: working toward a playable demo of Zone 1.
+🚧 Early development. Zone 1 (Forest) gray-box is playable: ride the T.O.A.S.T. around a looping route, free-look, hold to zoom the scope, and shoot placeholder bread blobs for accuracy points. Menus, bosses, final art and sound come later.
+
+### Controls
+| | |
+|:---|:---|
+| Mouse | Look around |
+| Right mouse (hold) | Scope (zooms in further the longer you hold) |
+| Left mouse | Fire |
+| Esc | Free the mouse (click to recapture) |
 
 ### Built with
 - [Godot 4.6](https://godotengine.org/) (Forward+, Jolt Physics)

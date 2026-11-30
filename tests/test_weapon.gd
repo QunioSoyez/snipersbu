@@ -128,3 +128,13 @@ func test_creature_hit_fires_tracer_and_scores() -> void:
 	T.eq(w.total_points, 100, "scored")
 	c.free()
 	w.free()
+
+
+func test_real_surface_hit_aimed_at_center_scores_perfect() -> void:
+	var w: Node = WeaponScript.new()
+	var c := _spawn_creature(Vector3(0, 1, -10))
+	var surface := _center(c) + Vector3(0, 0, BlobData.radius)  # where a real ray lands
+	w.resolve_shot({"collider": c, "position": surface}, Vector3(0, 1.65, 0), Vector3.FORWARD)
+	T.eq(w.total_points, 100, "Perfect Toast from a real surface hit")
+	c.free()
+	w.free()

@@ -44,3 +44,23 @@ func test_hit_at_radius_is_edge() -> void:
 	var r: Dictionary = c.take_hit(center + Vector3(BlobData.radius, 0, 0))
 	T.eq(r, {"tier": "Edge", "points": 10}, "hit at the hitbox edge")
 	c.free()
+
+
+# Real raycasts hit the front of the sphere hitbox, not the center.
+
+func test_front_surface_hit_aimed_at_center_is_perfect_toast() -> void:
+	var c := _spawn()
+	var center: Vector3 = c.get_node("Center").global_position
+	var surface := center + Vector3(0, 0, BlobData.radius)  # front of the sphere, shooter looking -Z
+	T.eq(c.take_hit(surface, Vector3.FORWARD), {"tier": "Perfect Toast", "points": 100}, "aimed dead center")
+	c.free()
+
+
+func test_surface_hit_aimed_off_center_scores_by_aim_line() -> void:
+	var c := _spawn()
+	var center: Vector3 = c.get_node("Center").global_position
+	var r: float = BlobData.radius
+	var side := 0.25 * r  # aim line passes 25% of the radius from center -> Great
+	var surface := center + Vector3(side, 0, sqrt(r * r - side * side))
+	T.eq(c.take_hit(surface, Vector3.FORWARD), {"tier": "Great", "points": 50}, "aimed 25% off center")
+	c.free()
