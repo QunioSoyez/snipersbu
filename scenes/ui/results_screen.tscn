@@ -1,0 +1,237 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/results_screen.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/toast_card.svg" id="3_toast"]
+
+[node name="ResultsScreen" type="CanvasLayer"]
+layer = 20
+visible = false
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="CornerLeft" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Confetti" type="CPUParticles2D" parent="Root/CornerLeft"]
+emitting = false
+amount = 140
+lifetime = 2.2
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0.45, -1)
+spread = 22.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 800.0
+initial_velocity_max = 1250.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+damping_min = 60.0
+damping_max = 120.0
+scale_amount_min = 8.0
+scale_amount_max = 16.0
+color = Color(1, 0.3, 0.3, 1)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="CornerRight" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Confetti" type="CPUParticles2D" parent="Root/CornerRight"]
+emitting = false
+amount = 140
+lifetime = 2.2
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(-0.45, -1)
+spread = 22.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 800.0
+initial_velocity_max = 1250.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+damping_min = 60.0
+damping_max = 120.0
+scale_amount_min = 8.0
+scale_amount_max = 16.0
+color = Color(1, 0.3, 0.3, 1)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="ToastHolder" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -420.0
+offset_right = 400.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Pop" type="Control" parent="Root/ToastHolder"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(400, 820)
+mouse_filter = 2
+
+[node name="Toast" type="TextureRect" parent="Root/ToastHolder/Pop"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_toast")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Content" type="VBoxContainer" parent="Root/ToastHolder/Pop"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = 175.0
+offset_right = -120.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Heading" type="Label" parent="Root/ToastHolder/Pop/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 60
+text = "ZONE CLEAR!"
+horizontal_alignment = 1
+
+[node name="Total" type="Label" parent="Root/ToastHolder/Pop/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 96
+text = "0 PTS"
+horizontal_alignment = 1
+
+[node name="Stats" type="GridContainer" parent="Root/ToastHolder/Pop/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="CreaturesLabel" type="Label" parent="Root/ToastHolder/Pop/Content/Stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
+text = "Creatures"
+horizontal_alignment = 0
+
+[node name="Creatures" type="Label" parent="Root/ToastHolder/Pop/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
+text = "0 / 0"
+horizontal_alignment = 2
+
+[node name="AccuracyLabel" type="Label" parent="Root/ToastHolder/Pop/Content/Stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
+text = "Accuracy"
+horizontal_alignment = 0
+
+[node name="Accuracy" type="Label" parent="Root/ToastHolder/Pop/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
+text = "0%"
+horizontal_alignment = 2
+
+[node name="PerfectsLabel" type="Label" parent="Root/ToastHolder/Pop/Content/Stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
+text = "Perfect Toasts"
+horizontal_alignment = 0
+
+[node name="Perfects" type="Label" parent="Root/ToastHolder/Pop/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 2
+
+[node name="Best" type="Label" parent="Root/ToastHolder/Pop/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.1, 0.06, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 44
+text = "BEST: 0"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/ToastHolder/Pop/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="Root/ToastHolder/Pop/Content/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PLAY AGAIN"
+
+[node name="TitleButton" type="Button" parent="Root/ToastHolder/Pop/Content/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TITLE"
